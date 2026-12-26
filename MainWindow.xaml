@@ -1,0 +1,89 @@
+<Window x:Class="VortexLauncher.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Vortex Launcher" Width="1180" Height="720" MinWidth="980" MinHeight="640"
+ WindowStyle="None" Background="#07030F" Foreground="White" FontFamily="Segoe UI" FontSize="14" WindowStartupLocation="CenterScreen">
+ <WindowChrome.WindowChrome><WindowChrome CaptionHeight="70" ResizeBorderThickness="6" GlassFrameThickness="0"/></WindowChrome.WindowChrome>
+ <Window.Resources>
+  <Style x:Key="Card" TargetType="Border"><Setter Property="Background" Value="#140A2B"/><Setter Property="BorderBrush" Value="#4C1D95"/>
+   <Setter Property="BorderThickness" Value="1"/><Setter Property="CornerRadius" Value="16"/><Setter Property="Padding" Value="16"/><Setter Property="Margin" Value="0,0,0,12"/></Style>
+ </Window.Resources>
+ <DockPanel x:Name="Shell">
+  <DockPanel DockPanel.Dock="Top" Height="70" LastChildFill="False">
+   <Image Source="Assets/logo.png" Width="48" Margin="20,0,8,0"/>
+   <TextBlock Text="VORTEX&#10;LAUNCHER" FontWeight="Black" FontSize="18" VerticalAlignment="Center"/>
+   <TextBlock Text="YOUR MINECRAFT.&#10;YOUR WORLD." Foreground="#A78BFA" Margin="28,0" VerticalAlignment="Center"/>
+   <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top" WindowChrome.IsHitTestVisibleInChrome="True">
+    <Button Content="—" Click="Min_Click" Background="Transparent"/><Button Content="▢" Click="Max_Click" Background="Transparent"/><Button Content="✕" Click="Close_Click" Background="Transparent"/>
+   </StackPanel>
+   <Button x:Name="UserButton" DockPanel.Dock="Right" Click="User_Click" Background="Transparent" WindowChrome.IsHitTestVisibleInChrome="True">
+    <StackPanel Orientation="Horizontal"><Image Source="Assets/avatar.png" Width="34" Margin="0,0,10,0"/><TextBlock x:Name="Account" Text="Гость"/><TextBlock Text="  ▾"/></StackPanel></Button>
+   <TextBlock x:Name="Online" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="16,0"/>
+  </DockPanel>
+  <Border DockPanel.Dock="Bottom" BorderBrush="#2E1065" BorderThickness="0,1,0,0" Padding="20,4">
+   <DockPanel><StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+     <TextBlock Text="Версия лаунчера: 1.0.0" VerticalAlignment="Center" Margin="0,0,20,0"/>
+     <Button Content="Discord" Tag="" Click="Social_Click"/><Button Content="Telegram" Tag="" Click="Social_Click"/><Button Content="VK" Tag="" Click="Social_Click"/></StackPanel>
+    <TextBlock x:Name="Ready" Text="● Готов к запуску" Foreground="#22C55E" VerticalAlignment="Center"/></DockPanel></Border>
+  <DockPanel DockPanel.Dock="Left" Width="200" Margin="12,0">
+   <Button DockPanel.Dock="Bottom" Content="♛ Премиум возможности" Click="Premium_Click" Padding="6,12" Margin="0,8"/>
+   <StackPanel x:Name="Nav"/></DockPanel>
+  <Grid x:Name="Pages" Margin="0,0,16,8">
+   <ScrollViewer x:Name="Home" VerticalScrollBarVisibility="Auto"><StackPanel>
+    <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="230"/></Grid.ColumnDefinitions>
+     <Border CornerRadius="16" Height="200" Margin="0,0,12,0"><Border.Background><ImageBrush ImageSource="Assets/banner.png" Stretch="UniformToFill"/></Border.Background>
+      <TextBlock Text="MINECRAFT" FontSize="52" FontWeight="Black" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+     <Border Grid.Column="1" Style="{StaticResource Card}" Margin="0"><StackPanel><TextBlock Text="Профиль" FontSize="18"/>
+      <Image Source="Assets/avatar.png" Width="64"/><Button x:Name="LoginButton" Content="Войти (Microsoft)" Click="Login_Click" Margin="0,10,0,0"/></StackPanel></Border></Grid>
+    <TextBlock Text="ТВОЙ МИР." FontSize="30" FontWeight="Black"/><TextBlock Text="ТВОИ ПРАВИЛА." FontSize="30" FontWeight="Black" Foreground="#A855F7" Margin="0"/>
+    <TextBlock Text="Всё необходимое для комфортной игры." Foreground="#A5A0C0" Margin="0,4,0,12"/>
+    <Border Style="{StaticResource Card}"><StackPanel>
+     <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="260"/></Grid.ColumnDefinitions>
+      <StackPanel><TextBlock x:Name="BuildTitle" FontSize="18"/><TextBlock x:Name="CardInfo"/>
+       <WrapPanel><ComboBox x:Name="BuildBox" Width="200" DisplayMemberPath="Name" SelectionChanged="Build_Changed" Margin="0,0,8,0"/><ComboBox x:Name="HomeVersion" Width="130"/></WrapPanel></StackPanel>
+      <Button x:Name="PlayButton" Grid.Column="1" Click="Play_Click" Background="{StaticResource Accent}" FontSize="24" FontWeight="Bold"/></Grid>
+     <ProgressBar x:Name="Progress" Height="6" Maximum="100" Foreground="#A855F7" Background="#1E1140" BorderThickness="0" Margin="0,10,0,0"/>
+     <TextBlock x:Name="Status" Text="Готово" TextTrimming="CharacterEllipsis"/></StackPanel></Border>
+    <UniformGrid Columns="3">
+     <Button Content="▣ Сборки&#10;Свои сборки и версии" Tag="BuildsPage" Click="Quick_Click" Padding="16"/>
+     <Button Content="◔ Оптимизация&#10;Моды для повышения FPS" Tag="optimization" Click="Quick_Click" Padding="16"/>
+     <Button Content="✚ Моды&#10;Новые возможности" Tag="ModsPage" Click="Quick_Click" Padding="16" Margin="0,4"/></UniformGrid>
+   </StackPanel></ScrollViewer>
+   <DockPanel x:Name="BuildsPage" Visibility="Collapsed">
+    <TextBlock Text="Сборки" DockPanel.Dock="Top" FontSize="24"/>
+    <WrapPanel DockPanel.Dock="Bottom"><Button Content="Новая сборка" Tag="VersionsPage" Click="Quick_Click"/><Button Content="Выбрать" Click="Select_Click"/><Button Content="Открыть папку" Click="Open_Click"/><Button Content="Удалить" Click="Delete_Click"/></WrapPanel>
+    <ListBox x:Name="Builds"/></DockPanel>
+   <StackPanel x:Name="VersionsPage" Visibility="Collapsed">
+    <TextBlock Text="Новая сборка" FontSize="24"/><TextBlock Text="Название"/><TextBox x:Name="NewName"/>
+    <TextBlock Text="Загрузчик"/><ComboBox x:Name="LoaderBox"/><TextBlock Text="Версия Minecraft"/><ComboBox x:Name="NewVersion"/>
+    <CheckBox x:Name="Snapshots" Content="Показывать снапшоты" Foreground="White" Margin="0,8" Click="Snapshots_Click"/>
+    <Button Content="Создать сборку" Click="Create_Click" HorizontalAlignment="Left"/></StackPanel>
+   <DockPanel x:Name="ModsPage" Visibility="Collapsed">
+    <StackPanel DockPanel.Dock="Top"><TextBlock Text="БИБЛИОТЕКА МОДОВ" FontSize="24" FontWeight="Bold"/>
+     <WrapPanel><TextBox x:Name="Query" Width="220" KeyDown="Query_KeyDown"/><ComboBox x:Name="ModVersion" Width="110" Margin="6,2"/><ComboBox x:Name="ModLoader" Width="100"/>
+      <ComboBox x:Name="Category" Width="130" Margin="6,2"/><ComboBox x:Name="Sort" Width="120" Margin="0,2,6,2"/><Button Content="Найти / обновить" Click="Search_Click"/><Button Content="Установленные" Click="Installed_Click"/></WrapPanel>
+     <TextBlock x:Name="ModStatus"/></StackPanel>
+    <Grid>
+     <ListBox x:Name="Catalog" HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled"><ListBox.ItemTemplate><DataTemplate>
+      <Border Style="{StaticResource Card}" Margin="2"><DockPanel>
+       <Image DockPanel.Dock="Left" Source="{Binding Icon}" Width="56" Height="56" Margin="0,0,12,0"/>
+       <Button DockPanel.Dock="Right" Content="СКАЧАТЬ" Click="Download_Click" VerticalAlignment="Center"/>
+       <StackPanel><TextBlock Text="{Binding Title}" FontWeight="Bold"/><TextBlock Text="{Binding Text}" TextWrapping="Wrap"/><TextBlock Text="{Binding Meta}" Foreground="#A78BFA" TextWrapping="Wrap" FontSize="12"/></StackPanel>
+      </DockPanel></Border></DataTemplate></ListBox.ItemTemplate></ListBox>
+     <DockPanel x:Name="InstalledPanel" Visibility="Collapsed" Background="#07030F">
+      <TextBlock x:Name="ModsTitle" DockPanel.Dock="Top" FontSize="18"/>
+      <WrapPanel DockPanel.Dock="Bottom"><Button Content="Добавить .jar" Click="AddMod_Click"/><Button Content="Удалить" Click="RemoveMod_Click"/></WrapPanel>
+      <ListBox x:Name="Mods"/></DockPanel>
+    </Grid></DockPanel>
+   <StackPanel x:Name="SkinsPage" Visibility="Collapsed"><TextBlock Text="Скин" FontSize="24"/>
+    <Image x:Name="Skin" Width="256" Height="256" HorizontalAlignment="Left" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+    <CheckBox x:Name="Slim" Content="Тонкие руки (Alex)" Foreground="White" Margin="0,8"/>
+    <WrapPanel><Button Content="Показать мой скин" Click="ShowSkin_Click"/><Button Content="Загрузить PNG" Click="UploadSkin_Click"/></WrapPanel></StackPanel>
+   <ScrollViewer x:Name="SettingsPage" Visibility="Collapsed"><StackPanel>
+    <TextBlock Text="Настройки" FontSize="24"/><TextBlock Text="{Binding Value, ElementName=Ram, StringFormat='Память: {0} МБ'}"/>
+    <Slider x:Name="Ram" Minimum="1024" Maximum="16384" TickFrequency="512" IsSnapToTickEnabled="True"/>
+    <TextBlock Text="Java (пусто = автоматически)"/><TextBox x:Name="Java"/><Button Content="Выбрать Java" Click="Java_Click" HorizontalAlignment="Left"/>
+    <TextBlock Text="Ширина и высота окна"/><StackPanel Orientation="Horizontal"><TextBox x:Name="W" Width="90" Margin="0,0,8,0"/><TextBox x:Name="H" Width="90"/></StackPanel>
+    <TextBlock Text="Папка игры"/><TextBox x:Name="Root"/><Button Content="Выбрать папку" Click="Folder_Click" HorizontalAlignment="Left"/>
+    <TextBlock Text="Язык меню / Language"/><ComboBox x:Name="Lang"/><Button Content="Сохранить" Click="Save_Click" HorizontalAlignment="Left"/></StackPanel></ScrollViewer>
+  </Grid>
+ </DockPanel>
+</Window>

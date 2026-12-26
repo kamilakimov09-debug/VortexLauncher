@@ -1,0 +1,18 @@
+# .NET build output
+bin/
+obj/
+dist/
+artifacts/
+*.user
+*.suo
+.vs/
+
+# Local settings and secrets
+.env
+.env.*
+!.env.example
+secrets.json
+
+# OS files
+.DS_Store
+Thumbs.db
